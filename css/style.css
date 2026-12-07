@@ -701,15 +701,12 @@ button {
   }
 }
 @keyframes start-label-breathe {
-  0%, 70%, 100% { transform: translateY(-50%) scale(1); }
-  35% { transform: translateY(-50%) scale(1.055); }
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.14); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .home[data-page="start"] .primary-action span {
-    animation: start-label-breathe 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-  .home[data-page="start"] .primary-action:is(:hover, :focus-visible, :active) span {
-    animation: none;
+    animation: start-label-breathe 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 }
 @media (min-width: 900px) {

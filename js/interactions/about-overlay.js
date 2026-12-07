@@ -7,13 +7,10 @@
   const owner = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let dialog, view, animation, saved, anchor;
-  let revision = 0;
   let intent = 0;
   let quizWait = null;
-  let geometry = null;
   let phase = "closed";
   let returning = false;
-  const prepared = new Map();
   const setPhase = value => { phase = value; if (dialog) dialog.dataset.phase = value; };
   const data = () => {
     const value = history.state?.[key];
@@ -62,99 +59,68 @@
     saved = null;
   }
 
-  function clearAnimation() {
-    animation?.cancel();
-    animation = null;
-    if (view) {
-      view.root.style.willChange = "";
-      view.root.style.transformOrigin = "";
-    }
-  }
-
   function close() {
-    clearAnimation();
     dialog.close();
     view.pause();
-    document.documentElement.classList.remove("has-about-overlay");
     unlock();
     setPhase("closed");
   }
 
-  function frames() {
+  function revealFrames() {
     const rect = anchor?.isConnected ? anchor.getBoundingClientRect() : view.controls[0].getBoundingClientRect();
-    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-    const scale = Math.max(rect.width, rect.height) / Math.max(innerWidth, innerHeight);
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
-    geometry = { origin: `${x}px ${y}px`,
-      small: { transform: `scale(${scale})`, clipPath: `circle(${Math.max(rect.width, rect.height) / (2 * scale)}px at ${x}px ${y}px)`, opacity: 1 },
-      full: { transform: "scale(1)", clipPath: `circle(${radius}px at ${x}px ${y}px)`, opacity: 1 } };
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, dialog.clientWidth - x), Math.max(y, dialog.clientHeight - y)) + 2;
+    const circle = size => ({ clipPath: `circle(${size}px at ${x}px ${y}px)` });
+    return [circle(Math.max(rect.width, rect.height) / 2), circle(radius)];
   }
 
-  async function resources() {
-    await document.fonts.ready;
-    const background = getComputedStyle(view.frame).backgroundImage;
-    await Promise.all([...background.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(([, url]) => {
-      if (!prepared.has(url)) prepared.set(url, new Promise(resolve => {
-        const image = new Image();
-        image.onload = () => image.decode().catch(() => {}).then(resolve);
-        image.onerror = resolve;
-        image.src = url;
-      }));
-      return prepared.get(url);
-    }));
+  async function transition(opening) {
+    const fade = reduced.matches;
+    const [small, full] = fade ? [{ opacity: 0 }, { opacity: 1 }] : revealFrames();
+    const property = fade ? "opacity" : "clipPath";
+    const start = animation ? { [property]: getComputedStyle(view.root)[property] } : (opening ? small : full);
+    animation?.cancel();
+    setPhase(opening ? "opening" : "closing");
+    const motion = view.root.animate([start, opening ? full : small], {
+      duration: fade ? (opening ? 110 : 70) : (opening ? 400 : 240),
+      easing: opening ? "cubic-bezier(0.32, 0.68, 0.3, 1)" : "cubic-bezier(0.45, 0, 0.65, 1)",
+      fill: "both",
+    });
+    animation = motion;
+    await motion.finished.catch(() => {});
+    if (motion !== animation) return;
+    motion.cancel();
+    animation = null;
+    if (!opening) {
+      close();
+      return;
+    }
+
+    document.documentElement.classList.add("has-about-overlay");
+    setPhase("open");
+    view.root.querySelector('[aria-current="page"]').focus({ preventScroll: true });
   }
 
-  async function synchronize() {
-    const ticket = ++revision;
-    const previous = phase;
+  function synchronize() {
     const current = data();
-    const presentation = animation && view ? (() => {
-      const s = getComputedStyle(view.root);
-      return { transform: s.transform, clipPath: s.clipPath, opacity: s.opacity };
-    })() : null;
-    clearAnimation();
     if (!current) {
-      document.documentElement.classList.remove("has-about-overlay");
-      if (!dialog?.open) { setPhase("closed"); return; }
-      if (previous === "preparing") { close(); return; }
-      setPhase("closing");
-      view.root.style.transformOrigin = geometry.origin;
-      view.root.style.willChange = "transform, opacity";
-      animation = view.root.animate(reduced.matches ? [{ opacity: 1 }, { opacity: 0 }] : [presentation || geometry.full, geometry.small],
-        { duration: reduced.matches ? 70 : 240, easing: "cubic-bezier(0.7, 0, 0.84, 0)", fill: "forwards" });
-      await animation.finished.catch(() => {});
-      if (ticket === revision) close();
+      if (phase === "opening" || phase === "open") {
+        document.documentElement.classList.remove("has-about-overlay");
+        transition(false);
+      }
       return;
     }
 
     ensure();
     const back = current.trail.length > 1 ? api.route(current.trail.at(-2), current.base) : current.base;
     view.setView(current.trail.at(-1), current.base, back);
-    if (previous === "open" || previous === "updating") setPhase("updating");
     if (!dialog.open) {
       lock(anchor);
-      view.root.style.visibility = "hidden";
-      setPhase("preparing");
       dialog.showModal();
+      view.resume();
     }
-    view.resume();
-    await resources();
-    if (ticket !== revision) return;
-    view.resize();
-    view.root.style.visibility = "";
-    if (previous === "open" || previous === "updating") { setPhase("open"); return; }
-    if (!geometry || previous === "closed" || previous === "preparing") frames();
-    setPhase("opening");
-    view.root.style.transformOrigin = geometry.origin;
-    view.root.style.willChange = "transform, opacity";
-    animation = view.root.animate(reduced.matches ? [{ opacity: 0 }, { opacity: 1 }] : [presentation || geometry.small, geometry.full],
-      { duration: reduced.matches ? 110 : 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" });
-    await animation.finished.catch(() => {});
-    if (ticket !== revision) return;
-    clearAnimation();
-    document.documentElement.classList.add("has-about-overlay");
-    setPhase("open");
-    view.root.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+    if (phase === "closed" || phase === "closing") transition(true);
   }
 
   function quizReady() {
@@ -203,5 +169,5 @@
   });
   window.addEventListener("popstate", () => { intent += 1; returning = false; synchronize(); });
   window.addEventListener("pageshow", event => { if (event.persisted) synchronize(); });
-  reduced.addEventListener("change", () => synchronize());
+  reduced.addEventListener("change", () => animation?.finish());
 })();
