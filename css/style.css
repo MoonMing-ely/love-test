@@ -700,6 +700,10 @@ button {
     color: #ffffff;
   }
 }
+.home[data-page="start"] .primary-action.is-touch-activated {
+  --action-blue: var(--soft-pink-strong);
+  transition: none;
+}
 @keyframes start-label-breathe {
   0%, 100% { transform: translateY(-50%) scale(1); }
   50% { transform: translateY(-50%) scale(1.14); }
