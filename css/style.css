@@ -67,14 +67,14 @@ strong, b { font-weight: var(--type-weight-bold); }
   text-wrap: balance;
 }
 .result-copy,
-.about-copy { --reading-paragraph-gap: 0.2em; }
+.about-copy { --reading-paragraph-gap: 0.29em; }
 
 .result-content .result-copy p,
 .about-copy p {
   margin: 0;
   color: #465267;
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.71;
   letter-spacing: 0.015em;
   text-align: justify;
   text-indent: 2em;

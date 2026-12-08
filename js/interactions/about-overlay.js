@@ -17,11 +17,11 @@
     return value?.owner === owner && location.pathname === "/html/about.html" ? value : null;
   };
 
-  function back(all = false) {
+  function returnToSource() {
     const current = data();
     if (!current || returning) return;
     returning = true;
-    history.go(all ? -current.trail.length : -1);
+    history.go(-current.trail.length);
   }
 
   function ensure() {
@@ -34,7 +34,7 @@
     document.body.append(dialog);
     dialog.addEventListener("cancel", event => {
       event.preventDefault();
-      back(true);
+      returnToSource();
     });
   }
 
@@ -113,8 +113,7 @@
     }
 
     ensure();
-    const back = current.trail.length > 1 ? api.route(current.trail.at(-2), current.base) : current.base;
-    view.setView(current.trail.at(-1), current.base, back);
+    view.setView(current.trail.at(-1), current.base);
     if (!dialog.open) {
       lock(anchor);
       dialog.showModal();
@@ -145,7 +144,7 @@
       event.preventDefault();
       const current = data();
       if (!current || returning) return;
-      if (link.classList.contains("is-active")) back();
+      if (link.classList.contains("is-active")) returnToSource();
       else {
         const trail = [...current.trail, link.dataset.aboutView];
         history.pushState({ ...history.state, [key]: { ...current, trail } }, "", api.route(trail.at(-1), current.base));
