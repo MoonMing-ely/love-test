@@ -1,7 +1,7 @@
 /* 题干子集来自当前题库，缺字时沿用全站字体栈。 */
 @font-face {
   font-family: "Love Test Quiz Sans";
-  src: url("/assets/fonts/LoveTestQuizSans-Regular.woff2?v=20261208-quiz-font1") format("woff2");
+  src: url("/assets/fonts/LoveTestQuizSans-Regular.woff2?v=20261208-quiz-font2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
