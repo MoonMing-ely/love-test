@@ -371,6 +371,7 @@
   margin: 0 auto;
   font-family: "Love Test Quiz Sans", var(--type-family);
   text-align: left;
+  letter-spacing: calc(var(--type-tracking-question) * 1.05);
   line-height: calc(var(--type-line-body) * 0.9);
   text-wrap: wrap;
   /* 独立于原有微调，累计按题干卡片实际高度下移 2%。 */
