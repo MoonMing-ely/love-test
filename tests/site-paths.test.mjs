@@ -6,11 +6,15 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 const pages = ["index.html", "html/about.html", "html/text.html", "html/result.html"];
 
-test("所有 HTML 页面跳转和静态资源均使用存在的网站根路径", async () => {
+test("页面使用存在的网站根路径，首页备案号链接工信部", async () => {
   for (const page of pages) {
     const source = await readFile(new URL(page, root), "utf8");
+    if (page === "index.html") {
+      assert.match(source, /<footer class="icp-footer">\s*<a href="https:\/\/beian\.miit\.gov\.cn\/"[^>]*>苏ICP备2026090245号-1<\/a>/u);
+    }
     for (const match of source.matchAll(/\b(?:href|src|data-result-page)="([^"]+)"/gu)) {
       const value = match[1].replaceAll("&amp;", "&");
+      if (page === "index.html" && match[0].startsWith('href="') && value === "https://beian.miit.gov.cn/") continue;
       assert.ok(value.startsWith("/") && !value.startsWith("//"), `${page}: ${value}`);
       const url = new URL(value, "http://localhost/");
       await access(new URL(`.${url.pathname}`, root));

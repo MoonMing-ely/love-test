@@ -40,15 +40,19 @@
         <p>这里的分数和解读都来自本轮作答。题目只能覆盖部分相处情境，评分规则也可能遗漏影响判断的因素。如果测试结果与实际经历不符，请以实际发生的事和相处中的观察为准。</p>
         <p>在设计评分规则时，我们希望减少刻板印象的影响，尽量避免把对某类人的固有印象直接换算成分数。评分算法更关注你在具体情境中的行为选择，并按固定维度汇总整理多道题的回答，得出最终结果。</p>
       </article>
-    </section>`;
+    </section><footer class="icp-footer" hidden>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026090245号-1</a>
+    </footer>`;
     const frame = root.querySelector(".about-frame");
     const testCopy = root.querySelector(".about-test-copy");
+    const testFooter = root.querySelector(".icp-footer");
     const controls = [...root.querySelectorAll("[data-about-view]")];
     let listening = false;
     let scheduled = false;
 
     function setView(active, base, back = base) {
       testCopy.hidden = active !== "result";
+      testFooter.hidden = testCopy.hidden;
       controls.forEach(control => {
         const current = control.dataset.aboutView === active;
         control.classList.toggle("is-active", current);
