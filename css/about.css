@@ -71,12 +71,59 @@
 .about-author-accent { color: #b75b82; }
 .about-copy .about-project-link {
   margin-block-start: calc(0.9em + var(--reading-paragraph-gap));
-  color: #000;
   text-align: left;
   text-indent: 0;
   overflow-wrap: anywhere;
 }
-.about-project-link a { color: inherit; }
+.about-project-link a {
+  color: #3d608f;
+  text-decoration-color: var(--blue-gray-strong);
+  text-underline-offset: 0.18em;
+}
+.about-project-link a:focus-visible,
+.about-project-dialog button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.about-project-dialog {
+  width: min(calc(100% - 32px), 390px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 5vw, 28px);
+  border: var(--stroke-soft) solid var(--blue-gray);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 30px rgb(88 116 157 / 19%);
+  text-align: center;
+}
+.about-project-dialog::backdrop { background: rgb(60 69 87 / 26%); }
+.about-project-dialog p {
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.about-project-dialog form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.about-project-dialog button {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: var(--stroke-soft) solid var(--blue-gray);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: var(--type-weight-bold);
+  cursor: pointer;
+}
+.about-project-dialog button[value="confirm"] {
+  border-color: var(--soft-pink-strong);
+  background: var(--soft-pink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-project-dialog button[value="cancel"]:hover { background: var(--blue-tint); }
+  .about-project-dialog button[value="confirm"]:hover { background: var(--soft-pink-strong); }
+}
 @media (min-width: 900px) {
   .about-copy { padding-inline: 0; }
 }

@@ -201,4 +201,14 @@ assert.equal(keyboardBack.previous.disabled, true);
 assert.equal(keyboardBack.previous.hidden, true);
 assert.equal(keyboardBack.forward.hidden, false);
 
+const restoredPage = await quizHarness();
+await restoredPage.answer();
+restoredPage.dispatchWindow("pageshow", { persisted: true });
+assert.equal(restoredPage.reloads.length, 0);
+restoredPage.storage.delete(STATE_KEY);
+restoredPage.dispatchWindow("pageshow", { persisted: false });
+assert.equal(restoredPage.reloads.length, 0);
+restoredPage.dispatchWindow("pageshow", { persisted: true });
+assert.deepEqual(restoredPage.reloads, ["/quiz"]);
+
 console.log("Quiz flow tests passed: restore, answer editing, click/keyboard back and unanswered jump, full scoring, and storage failures.");

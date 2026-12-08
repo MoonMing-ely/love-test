@@ -56,22 +56,56 @@
           <p>这是一个供娱乐和自我观察的小测试。分数仅供参考，不能说明你有多大可能被骗，也不能判断某个人有没有骗你。怎么处理一段关系，请结合实际发生的事和自己的感受来决定。本测试结果不能代替心理诊断或专业建议。</p>
           <p>这里的分数和解读都来自本轮作答。题目只能覆盖部分相处情境，评分规则也可能遗漏影响判断的因素。如果测试结果与实际经历不符，请以实际发生的事和相处中的观察为准。</p>
           <p>在设计评分规则时，我们希望减少刻板印象的影响，尽量避免把对某类人的固有印象直接换算成分数。评分算法更关注你在具体情境中的行为选择，并按固定维度汇总整理多道题的回答，得出最终结果。</p>
-          <p class="about-project-link">查看项目：<a href="https://github.com/MoonMing-ely/love-test" target="_blank" rel="noopener noreferrer">https://github.com/MoonMing-ely/love-test</a> 欢迎讨论与建议</p>
+          <p class="about-project-link">查看项目：<a href="https://github.com/MoonMing-ely/love-test" aria-haspopup="dialog">https://github.com/MoonMing-ely/love-test</a> 欢迎讨论与建议</p>
         </article>
       </div>
       <footer class="icp-footer" hidden>
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026090245号-1</a>
       </footer>
-    </section>`;
+    </section>
+    <dialog class="about-project-dialog" aria-labelledby="about-project-warning">
+      <p id="about-project-warning">即将跳转网页，答题进度不会保留</p>
+      <form method="dialog">
+        <button type="submit" value="cancel" autofocus>取消</button>
+        <button type="submit" value="confirm">确认</button>
+      </form>
+    </dialog>`;
     const frame = root.querySelector(".about-frame");
     const authorCopy = root.querySelector(".about-author-copy");
     const testCopy = root.querySelector(".about-test-copy");
     const testFooter = root.querySelector(".icp-footer");
     const controls = [...root.querySelectorAll("[data-about-view]")];
+    const projectLink = testCopy.querySelector(".about-project-link a");
+    const projectDialog = root.querySelector(".about-project-dialog");
     let listening = false;
     let scheduled = false;
 
+    function leaveForProject() {
+      try { global.sessionStorage.removeItem("deceptionIndexQuizStateV3"); }
+      catch { /* 会话存储不可访问时仍可离开页面。 */ }
+      global.location.assign(projectLink.href);
+    }
+
+    function confirmProjectLink(event) {
+      event.preventDefault();
+      if (projectDialog.open) return;
+      if (typeof projectDialog.showModal === "function") projectDialog.showModal();
+      else if (global.confirm(projectDialog.querySelector("p").textContent)) leaveForProject();
+    }
+    projectLink.addEventListener("click", confirmProjectLink);
+    projectLink.addEventListener("auxclick", event => {
+      if (event.button === 1) confirmProjectLink(event);
+    });
+    projectDialog.querySelector("form").addEventListener("submit", event => {
+      if (event.submitter?.value === "confirm") leaveForProject();
+    });
+
+    function dismissProjectPrompt() {
+      if (projectDialog.open) projectDialog.close();
+    }
+
     function setView(active, base) {
+      dismissProjectPrompt();
       authorCopy.hidden = active !== "project";
       testCopy.hidden = active !== "result";
       testFooter.hidden = testCopy.hidden;
@@ -121,7 +155,7 @@
       resize();
     }
     function pause() { window.removeEventListener("resize", schedule); listening = false; }
-    return { root, frame, controls, setView, resize, resume, pause };
+    return { root, frame, controls, setView, resize, resume, pause, dismissProjectPrompt };
   }
 
   global.AboutView = { create, viewName, sourceRoute, route, fallback };

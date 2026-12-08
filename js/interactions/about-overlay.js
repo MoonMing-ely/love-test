@@ -106,6 +106,7 @@
     const current = data();
     if (!current) {
       if (phase === "opening" || phase === "open") {
+        view.dismissProjectPrompt();
         document.documentElement.classList.remove("has-about-overlay");
         transition(false);
       }

@@ -736,6 +736,7 @@ button {
 .home[data-page="start"] .primary-action {
   --action-blue: #a3c2f8;
   border: 0;
+  touch-action: manipulation;
   height: 15.6%;
   min-height: 83.2px;
   font-size: calc(var(--type-size-reading) * 1.44);
@@ -751,7 +752,7 @@ button {
     color: #ffffff;
   }
 }
-.home[data-page="start"] .primary-action.is-touch-activated {
+.home[data-page="start"] .primary-action.is-touch-pressed {
   --action-blue: var(--soft-pink-strong);
   transition: none;
 }

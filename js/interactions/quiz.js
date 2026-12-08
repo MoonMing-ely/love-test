@@ -335,5 +335,15 @@
     button.addEventListener("click", () => selectOption(optionIndex));
   });
 
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted || quizPanel.dataset.loadState !== "ready" || currentQuestionIndex >= questions.length) return;
+    // 从站外返回时，浏览器的页面快照可能仍包含已清除的进度。
+    try {
+      if (useStorage("getItem", QUIZ_STATE_KEY) === null) window.location.reload();
+    } catch (error) {
+      showError(error, "load");
+    }
+  });
+
   startQuiz();
 })();

@@ -45,6 +45,8 @@ export async function quizHarness({ data = runnableBank(), storage = new Map(), 
   const errors = [];
   const fetches = [];
   const historyUrls = [];
+  const windowEvents = new Map();
+  const reloads = [];
   let storageCalls = 0;
   const math = Object.create(Math);
   math.random = seededRandom(seed);
@@ -59,14 +61,15 @@ export async function quizHarness({ data = runnableBank(), storage = new Map(), 
       querySelectorAll() { return buttons; },
     },
     fetch: async (url) => { fetches.push(url); if (failFetch) throw new Error("network error"); return { ok: true, json: async () => data }; },
-    location: { href: "/quiz", search, hash, protocol }, history: { replaceState(_state, _title, url) { historyUrls.push(url); } },
+    location: { href: "/quiz", search, hash, protocol, reload() { reloads.push(this.href); } },
+    history: { replaceState(_state, _title, url) { historyUrls.push(url); } },
     matchMedia: () => ({ matches: true }), setTimeout(callback, duration) {
       if (timers) timers.push({ callback, duration });
       else callback();
     },
     getComputedStyle: () => ({ minHeight: "200px" }),
     ResizeObserver: class { constructor(callback) { this.callback = callback; } observe() {} },
-    addEventListener() {},
+    addEventListener(type, callback) { windowEvents.set(type, callback); },
     sessionStorage: Object.fromEntries(["getItem", "setItem", "removeItem"].map((action) => [action, (key, value) => {
       storageCalls += 1;
       if (failStorage(action, key, storageCalls)) throw new Error("storage error");
@@ -78,7 +81,8 @@ export async function quizHarness({ data = runnableBank(), storage = new Map(), 
   context.window = context;
   scripts.forEach((source) => vm.runInContext(source, context));
   for (let i = 0; i < 10; i += 1) await Promise.resolve();
-  return { context, storage, panel, buttons, previous, forward, slot, prompt, counter, status, progress, progressBar, errors, fetches, historyUrls,
+  return { context, storage, panel, buttons, previous, forward, slot, prompt, counter, status, progress, progressBar, errors, fetches, historyUrls, reloads,
+    dispatchWindow(type, event) { windowEvents.get(type)?.(event); },
     state() { return JSON.parse(storage.get(STATE_KEY)); },
     async answer(index = 0) { await buttons[index].click(); },
   };
