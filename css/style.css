@@ -56,6 +56,30 @@ h1, h2, h3, h4 {
 }
 strong, b { font-weight: var(--type-weight-bold); }
 
+.result-content .result-reading-title,
+.about-test-copy h1 {
+  margin: 0 0 15.3px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: var(--type-weight-bold);
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: balance;
+}
+.result-content .result-copy p,
+.about-test-copy p {
+  margin: 0;
+  color: #465267;
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 0.015em;
+  text-align: justify;
+  text-indent: 2em;
+  text-justify: inter-ideograph;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
 @supports (height: 1dvh) {
   :root { --top-actions-shift: 0.5dvh; }
 }
@@ -210,6 +234,7 @@ button {
 }
 
 .content-frame {
+  --frame-width: min(90vw, 760px);
   --frame-height-scale: 0.97216;
   --frame-edge-shadow:
     0 -6px 15px -4.5px rgb(201 223 253 / 59.5%);
@@ -220,7 +245,7 @@ button {
   position: relative;
   z-index: 2;
   display: flex;
-  width: min(90vw, 760px);
+  width: var(--frame-width);
   height: calc(86svh * var(--frame-height-scale));
   min-height: calc(560px * var(--frame-height-scale));
   max-height: calc(1300px * var(--frame-height-scale));
@@ -541,6 +566,27 @@ button {
 .about-page { background: var(--surface); --about-bottom-gap-scale: 0.8; }
 .about-frame { --frame-edge-shadow: 0 0 18px 3px rgb(201 223 253 / 59.5%); }
 .about-frame .frame-side-glow { display: none; }
+
+.result-frame,
+.about-frame {
+  --reading-width-scale: 1;
+  --reading-column-width: min(
+    calc(var(--reading-frame-width, 100%) * 0.9009 * var(--reading-width-scale)),
+    calc(785.4px * var(--reading-width-scale))
+  );
+  --reading-column-top: clamp(24px, 6%, 48px);
+}
+@media (orientation: landscape) {
+  .result-frame, .about-frame { --reading-width-scale: 0.8; }
+  .about-frame { --reading-frame-width: calc(var(--frame-width) - 2 * var(--frame-stroke)); }
+}
+@media (min-width: 900px) {
+  .result-frame, .about-frame { --reading-column-width: 36em; }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .result-frame, .about-frame { --reading-column-width: 38rem; }
+}
+
 .home:not(.about-page)::before,
 .home:not(.about-page)::after {
   position: absolute;
