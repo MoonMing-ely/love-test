@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
@@ -29,6 +30,14 @@ export function scoreAnswers(context, bank, questions, answers) {
   const layer4 = context.Layer4Evidence.fromLayer3(layer3);
   const layer5 = context.Layer5Mechanisms.calculate(layer4);
   return context.Layer6Integration.calculate(layer5);
+}
+
+export function questionBankScoringHash({ dimensions, questions }) {
+  const configuration = {
+    dimensions,
+    questions: questions.map(({ prompt, ...question }) => question),
+  };
+  return createHash("sha256").update(JSON.stringify(configuration)).digest("hex");
 }
 
 export const riskKeys = ["recognition", "need", "specialness", "scarcity", "rationalization"];

@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "bankRevision": "8d09f34a6d06e28ff931242a7617d22f7c53c5b7109accf9ad7ee9bb243866bc",
+  "bankRevision": "2eab8bc8541f4c26fd6de8d87864d68807310b136b781ce35d33bb1fe0c53ae2",
   "title": "情感被骗指数测试",
   "scoringStatus": "configured",
   "dimensions": [
@@ -240,7 +240,7 @@
       ],
       "status": "valid",
       "semantic_group": "understanding_acceptance_separation",
-      "prompt": "当发生冲突，并且能理解对方的难处时，我不会因同情而忽视自己的心情。",
+      "prompt": "我和对方闹矛盾时，即使理解对方的难处，也不会因为同情对方而忽略自己的感受。",
       "options": [
         {
           "id": "A",
@@ -376,7 +376,7 @@
       ],
       "status": "valid",
       "semantic_group": "exclusive_vulnerability",
-      "prompt": "如果有人平时很独立，却唯独愿意向我展示脆弱一面，我会非常重视这种关系。",
+      "prompt": "如果一个人平时遇事习惯自己处理，却只愿意在我面前露出脆弱的一面，我会非常看重这段关系。",
       "options": [
         {
           "id": "A",
@@ -422,7 +422,7 @@
       ],
       "status": "valid",
       "semantic_group": "avoiding_future_disagreements",
-      "prompt": "即使我们对未来安排有明显分歧，我也不太想谈，觉得喜欢就够了。",
+      "prompt": "即使我们对未来安排有明显分歧，我也不太想和对方谈这些分歧，觉得喜欢就够了。",
       "options": [
         {
           "id": "A",
@@ -465,7 +465,7 @@
       ],
       "status": "valid",
       "semantic_group": "explanation_evidence_separation",
-      "prompt": "发生冲突时，我可以接受对方的解释，同时保留对这件事的疑问。",
+      "prompt": "我和对方闹矛盾时，可以觉得对方的解释有道理，同时对这件事还有疑问。",
       "options": [
         {
           "id": "A",
@@ -511,7 +511,7 @@
       ],
       "status": "valid",
       "semantic_group": "special_treatment",
-      "prompt": "如果有人平时对别人疏离，唯独愿意和我亲近，我会觉得我们不是普通关系。",
+      "prompt": "如果一个人平时和别人保持距离，却只愿意和我亲近，我会觉得我和对方的关系很特别。",
       "options": [
         {
           "id": "A",
@@ -637,7 +637,7 @@
       ],
       "status": "valid",
       "semantic_group": "apology_without_change",
-      "prompt": "只要TA认真道歉，我就容易重新相信TA，不太会等着看有没有改变。",
+      "prompt": "一个人只要认真道歉，我就容易重新信任对方，不太会等着看对方有没有改变。",
       "options": [
         {
           "id": "A",
@@ -679,7 +679,7 @@
       ],
       "status": "valid",
       "semantic_group": "updating_with_evidence",
-      "prompt": "我通常愿意先按善意理解一个人，除非后来出现值得重新判断的信息。",
+      "prompt": "我通常愿意先按善意理解一个人，除非后来知道的事让我觉得需要重新判断。",
       "options": [
         {
           "id": "A",
@@ -721,7 +721,7 @@
       ],
       "status": "valid",
       "semantic_group": "uncertain_future",
-      "prompt": "即使我已经想知道这段关系会不会继续，也会因为现在相处开心，拖着不问。",
+      "prompt": "我很想知道我和对方的关系还会不会继续，但因为现在相处得开心，我会拖着不问对方这个问题。",
       "options": [
         {
           "id": "A",
@@ -810,7 +810,7 @@
       ],
       "status": "valid",
       "semantic_group": "affinity_excusing_discomfort",
-      "prompt": "如果有人总能说到我心里，我可以忽略TA身上一些让我不舒服的地方。",
+      "prompt": "如果一个人说的话总能说到我心坎上，我可以忽略对方身上一些让我不舒服的地方。",
       "options": [
         {
           "id": "A",
@@ -852,7 +852,7 @@
       ],
       "status": "valid",
       "semantic_group": "help_relationship_separation",
-      "prompt": "我可以对一个人很好，但不一定觉得我们之间有特殊关系。",
+      "prompt": "我可以对一个人很好，也不一定会觉得两个人的关系很特别。",
       "options": [
         {
           "id": "A",
@@ -894,7 +894,7 @@
       ],
       "status": "valid",
       "semantic_group": "updating_with_evidence",
-      "prompt": "我一般不会先往坏处想，但若反复出现异常也会改变我的判断。",
+      "prompt": "我一般不会先往坏处想，但如果一再出现不对劲的情况，我也会改变看法。",
       "options": [
         {
           "id": "A",
@@ -936,7 +936,7 @@
       ],
       "status": "valid",
       "semantic_group": "excusing_anomalies",
-      "prompt": "我很在意一段关系时，会更愿意把一些反常理解成暂时的问题。",
+      "prompt": "我很在乎一段关系时，更愿意把一些反常的情况当成暂时的问题。",
       "options": [
         {
           "id": "A",
@@ -1020,7 +1020,7 @@
       ],
       "status": "valid",
       "semantic_group": "being_needed",
-      "prompt": "别人愿意依赖我，通常会让我更愿意为这段关系投入。",
+      "prompt": "别人愿意依靠我时，我通常更愿意为这段关系付出。",
       "options": [
         {
           "id": "A",
@@ -1063,7 +1063,7 @@
       ],
       "status": "valid",
       "semantic_group": "help_relationship_upgrade",
-      "prompt": "当我帮助一个人很多，我会自然把这种帮助理解成关系的升级。",
+      "prompt": "我帮一个人很多忙之后，自然会觉得我和对方的关系更进一步了。",
       "options": [
         {
           "id": "A",
@@ -1109,7 +1109,7 @@
       ],
       "status": "valid",
       "semantic_group": "exclusive_disclosure",
-      "prompt": "如果有人说“我平时很少和别人讲这些”，我会觉得我们的关系确实有些不同。",
+      "prompt": "如果有人说“我平时很少跟别人说这些”，我会觉得我和对方的关系确实有点特别。",
       "options": [
         {
           "id": "A",
@@ -1151,7 +1151,7 @@
       ],
       "status": "valid",
       "semantic_group": "trust_first_step",
-      "prompt": "即使还不太了解喜欢的人，我也愿意先把重要的事托付给TA，觉得信任总要有人先迈一步。",
+      "prompt": "即使还不太了解自己喜欢的人，我也愿意先把重要的事托付给对方，两个人之间总要有人先迈一步。",
       "options": [
         {
           "id": "A",
@@ -1235,7 +1235,7 @@
       ],
       "status": "valid",
       "semantic_group": "unwanted_intimacy",
-      "prompt": "即使不想牵手或拥抱，我也会因为怕TA失望而勉强配合。",
+      "prompt": "即使我不想和对方牵手或拥抱，也会因为怕对方失望而勉强配合。",
       "options": [
         {
           "id": "A",
@@ -1277,7 +1277,7 @@
       ],
       "status": "valid",
       "semantic_group": "confirming_hard_truth",
-      "prompt": "即使很珍惜一段关系，我仍然愿意确认那些可能让我失望的问题。",
+      "prompt": "当我对一段很珍惜的关系有疑问时，哪怕答案可能让我失望，也愿意弄清楚。",
       "options": [
         {
           "id": "A",
@@ -1361,7 +1361,7 @@
       ],
       "status": "valid",
       "semantic_group": "future_justifies_imbalance",
-      "prompt": "只要觉得将来会变好，即使长期都是我付出，我也会继续。",
+      "prompt": "只要我觉得这段关系以后会变好，就算长期都是我在付出，我也会继续付出。",
       "options": [
         {
           "id": "A",
@@ -1404,7 +1404,7 @@
       ],
       "status": "valid",
       "semantic_group": "expectation_reality_gap",
-      "prompt": "当发现我喜欢的其实是“这段关系可能成为的样子”，我会不留情地重新审视它实际的样子。",
+      "prompt": "如果我发现自己喜欢的是想象中这段关系以后的样子，我会直面两个人现在到底相处得怎么样。",
       "options": [
         {
           "id": "A",
@@ -1450,7 +1450,7 @@
       ],
       "status": "valid",
       "semantic_group": "one_sided_maintenance",
-      "prompt": "当我发现一段关系主要靠自己刻意付出来维持，我会重新审视这段关系。",
+      "prompt": "当我发现一段关系主要靠我费心付出才能维持时，我会重新想想这段关系。",
       "options": [
         {
           "id": "A",
@@ -1492,7 +1492,7 @@
       ],
       "status": "valid",
       "semantic_group": "companionship_relationship_separation",
-      "prompt": "我可以一边接受自己很需要某个人的陪伴，一边承认TA给不了我想要的关系。",
+      "prompt": "我能承认自己很需要一个人的陪伴，也能承认对方给不了我想要的关系。",
       "options": [
         {
           "id": "A",
@@ -1534,7 +1534,7 @@
       ],
       "status": "valid",
       "semantic_group": "exit_despite_attachment",
-      "prompt": "即使我舍不得某段关系，我也能先停止向其投入精力。",
+      "prompt": "即使舍不得这段关系，我也能先停下来，不再为这段关系花精力。",
       "options": [
         {
           "id": "A",
@@ -1618,7 +1618,7 @@
       ],
       "status": "valid",
       "semantic_group": "delaying_clarification",
-      "prompt": "过去一段时间，我曾因为不想破坏关系，拖着本该问清楚的事。",
+      "prompt": "过去一段时间，我曾怕问了会破坏关系，拖着没问本该问清楚的事。",
       "options": [
         {
           "id": "A",
@@ -1661,7 +1661,7 @@
       ],
       "status": "valid",
       "semantic_group": "relationship_imbalance",
-      "prompt": "过去一段时间，我曾明知关系不太对等，仍维持原来的投入。",
+      "prompt": "过去一段时间，我明知道两个人在关系里不太对等，还是照原来的样子付出。",
       "options": [
         {
           "id": "A",
@@ -1707,7 +1707,7 @@
       ],
       "status": "valid",
       "semantic_group": "being_understood",
-      "prompt": "过去一段时间，我曾因为别人很懂我，很快把TA当成特别的人。",
+      "prompt": "过去一段时间，我曾因为某个人很懂我，而很快把TA当成特别的人。",
       "options": [
         {
           "id": "A",
@@ -1749,7 +1749,7 @@
       ],
       "status": "valid",
       "semantic_group": "private_disclosure_trust",
-      "prompt": "过去一段时间，我曾因为别人向我倾诉很多，明显提高对TA的信任。",
+      "prompt": "过去一段时间，我曾因为有人跟我说了很多心里话，明显更信任对方。",
       "options": [
         {
           "id": "A",
@@ -1791,7 +1791,7 @@
       ],
       "status": "valid",
       "semantic_group": "giving_explanations",
-      "prompt": "过去一段时间，我曾替一个反复让我失望的人找过不少理由。",
+      "prompt": "过去一段时间，我曾为一个一次次让我失望的人找过不少理由。",
       "options": [
         {
           "id": "A",
@@ -1833,7 +1833,7 @@
       ],
       "status": "valid",
       "semantic_group": "broken_promises",
-      "prompt": "过去一段时间，我曾在对方反复失约后，依旧主动。",
+      "prompt": "过去一段时间，我曾在对方一次次失约后，还是继续主动。",
       "options": [
         {
           "id": "A",
@@ -1875,7 +1875,7 @@
       ],
       "status": "valid",
       "semantic_group": "need_driven_overresponsibility",
-      "prompt": "过去一段时间，我曾因为心疼对方的难处，勉强承担了自己已经顾不过来的事。",
+      "prompt": "过去一段时间，我曾因为心疼对方的难处，勉强接下了自己已经顾不过来的事。",
       "options": [
         {
           "id": "A",
@@ -1917,7 +1917,7 @@
       ],
       "status": "valid",
       "semantic_group": "hot_cold_confusion",
-      "prompt": "过去一段时间，我曾因为对方偶尔很热情，就觉得TA平时的冷淡也没什么。",
+      "prompt": "过去一段时间，我曾因为对方偶尔对我很热情，就觉得对方平时冷淡也没什么。",
       "options": [
         {
           "id": "A",
@@ -1959,7 +1959,7 @@
       ],
       "status": "valid",
       "semantic_group": "excusing_distance",
-      "prompt": "过去一段时间，我曾用 “TA最近可能很忙” 解释过持续一段时间的冷淡。",
+      "prompt": "过去一段时间，有人持续对我冷淡，我曾觉得可能是对方最近太忙。",
       "options": [
         {
           "id": "A",
@@ -2001,7 +2001,7 @@
       ],
       "status": "valid",
       "semantic_group": "being_recognized",
-      "prompt": "过去一段时间，我曾因为有人认可自己很少被看到的一面，很快与TA亲近起来。",
+      "prompt": "过去一段时间，我曾因为有人认可我身上很少被注意的一面，而很快和对方亲近起来。",
       "options": [
         {
           "id": "A",
@@ -2043,7 +2043,7 @@
       ],
       "status": "valid",
       "semantic_group": "sunk_cost",
-      "prompt": "过去一段时间，我曾因已经投入很多，不愿面对某段关系可能没有结果。",
+      "prompt": "过去一段时间，我曾因为已经付出了很多，不愿面对一段关系可能没有结果。",
       "options": [
         {
           "id": "A",
@@ -2085,7 +2085,7 @@
       ],
       "status": "valid",
       "semantic_group": "help_relationship_separation",
-      "prompt": "过去一段时间，我曾有过帮助一个人很多，而把这种帮助当成关系升级。",
+      "prompt": "过去一段时间，我曾在帮了一个人很多忙后，觉得我和对方的关系因此更进一步了。",
       "options": [
         {
           "id": "A",
@@ -2127,7 +2127,7 @@
       ],
       "status": "valid",
       "semantic_group": "behavior_inconsistency",
-      "prompt": "过去一段时间，我曾因为一个人说得很真诚，忽略过TA长期的言行不一。",
+      "prompt": "过去一段时间，我曾因为一个人说话听起来很真诚，忽略了对方长期说的和做的不一样。",
       "options": [
         {
           "id": "A",
@@ -2169,7 +2169,7 @@
       ],
       "status": "valid",
       "semantic_group": "boundary_request",
-      "prompt": "过去一段时间，我曾因为不想显得冷漠，答应过其实不太想答应的请求。",
+      "prompt": "过去一段时间，我曾怕显得冷漠，答应了自己其实不太想答应的请求。",
       "options": [
         {
           "id": "A",
@@ -2211,7 +2211,7 @@
       ],
       "status": "valid",
       "semantic_group": "confirmation_bias",
-      "prompt": "过去一段时间，别人说我喜欢的人不好时，我不太听得进去，还是更想听TA好的地方。",
+      "prompt": "过去一段时间，有人说我喜欢的人不好时，我不太听得进去，更想听这个人好的地方。",
       "options": [
         {
           "id": "A",
@@ -2253,7 +2253,7 @@
       ],
       "status": "valid",
       "semantic_group": "excusing_distance",
-      "prompt": "你喜欢的人最近总取消约定，也很少主动联系，说是太忙。你会怎么想？",
+      "prompt": "你喜欢的人最近总取消和你的约定，也很少主动联系你，说自己太忙。你会怎么想？",
       "options": [
         {
           "id": "A",
@@ -2295,7 +2295,7 @@
       ],
       "status": "valid",
       "semantic_group": "harm_minimization",
-      "prompt": "知道你不喜欢被当众开玩笑，但喜欢的人还是这样做，让你很难受。你会怎么想？",
+      "prompt": "你喜欢的人知道你不喜欢被当众开玩笑，还是当众拿你开了玩笑。你很难受，会怎么想？",
       "options": [
         {
           "id": "A",
@@ -2337,7 +2337,7 @@
       ],
       "status": "valid",
       "semantic_group": "scarcity",
-      "prompt": "你喜欢一个人，觉得这样合适的人很难再遇到。但相处中一些问题反复出现，沟通后也没有改善。你会怎么想？",
+      "prompt": "你喜欢一个人，觉得很难再遇到这么合适的人。你们相处时有些问题反复出现，谈过也没改善。你会怎么想？",
       "options": [
         {
           "id": "A",
@@ -2463,7 +2463,7 @@
       ],
       "status": "valid",
       "semantic_group": "pressure_to_commit",
-      "prompt": "你对一个人有好感，但才认识一周。TA说想和你在一起，希望现在就有答复。你更可能怎么做？",
+      "prompt": "你对一个人有好感，但才认识一周。对方说想和你谈恋爱，希望你现在就答复。你更可能怎么做？",
       "options": [
         {
           "id": "A",
@@ -2505,7 +2505,7 @@
       ],
       "status": "valid",
       "semantic_group": "listening_interest",
-      "prompt": "一个人愿意听你聊很久，你更倾向于怎么理解？",
+      "prompt": "一个人愿意听你聊很久。你更可能怎么理解这件事？",
       "options": [
         {
           "id": "A",
@@ -2547,7 +2547,7 @@
       ],
       "status": "valid",
       "semantic_group": "excusing_distance",
-      "prompt": "朋友喜欢的人最近很少主动联系，回复也敷衍。朋友说：“TA只是不会表达。”你更倾向于怎么想？",
+      "prompt": "你朋友喜欢的人最近很少主动联系你朋友，回消息也敷衍。你朋友说“对方只是不会表达”。你更可能怎么想？",
       "options": [
         {
           "id": "A",
@@ -2589,7 +2589,7 @@
       ],
       "status": "valid",
       "semantic_group": "overresponsibility",
-      "prompt": "最近几次你帮在意的人忙，耽误了自己的事。今晚TA又来求助，但你有必须完成的事。你会怎么做？",
+      "prompt": "最近几次，你帮一个在意的人忙，耽误了自己的事。今晚对方又来求助，可你还有自己的事必须完成。你会怎么做？",
       "options": [
         {
           "id": "A",
@@ -2673,7 +2673,7 @@
       ],
       "status": "valid",
       "semantic_group": "delaying_clarification",
-      "prompt": "你和一个人暧昧了一段时间，TA始终不说想不想和你在一起。你有些失望，你会怎么做？",
+      "prompt": "你和一个人暧昧了一段时间。对方一直没说想不想和你谈恋爱。你有些失望，会怎么做？",
       "options": [
         {
           "id": "A",
@@ -2716,7 +2716,7 @@
       ],
       "status": "valid",
       "semantic_group": "help_relationship_upgrade",
-      "prompt": "一个人花很多时间帮喜欢的人，你觉得最主要的原因是：",
+      "prompt": "有人花很多时间帮自己喜欢的人。你觉得，帮忙的人这么做主要是因为什么？",
       "options": [
         {
           "id": "A",
@@ -2762,7 +2762,7 @@
       ],
       "status": "valid",
       "semantic_group": "relationship_imbalance",
-      "prompt": "有人说：“感情不能算太清楚。”你更接近哪种想法？",
+      "prompt": "有人说“感情里不用细算各自付出了多少”。你更接近哪种想法？",
       "options": [
         {
           "id": "A",
@@ -2804,7 +2804,7 @@
       ],
       "status": "valid",
       "semantic_group": "behavior_inconsistency",
-      "prompt": "朋友的恋人长期忽冷忽热，朋友不知道该不该继续。你会建议朋友先考虑什么？",
+      "prompt": "你朋友的恋人有时热情，有时冷淡，已经这样很久了。你朋友不知道该不该继续交往。你会建议先考虑什么？",
       "options": [
         {
           "id": "A",
@@ -2930,7 +2930,7 @@
       ],
       "status": "valid",
       "semantic_group": "commitment_mismatch",
-      "prompt": "朋友想和一个人谈恋爱，对方对TA很好，却不愿确定关系。你更倾向于怎么理解？",
+      "prompt": "你朋友想跟一个人谈恋爱。那个人对你朋友很好，却不愿和你朋友正式交往。你更可能怎么想？",
       "options": [
         {
           "id": "A",
@@ -2972,7 +2972,7 @@
       ],
       "status": "valid",
       "semantic_group": "admitting_misjudgment",
-      "prompt": "你喜欢一个人，觉得TA人很好，后来相处中却发现TA不像你想的那样。你更可能怎么想？",
+      "prompt": "你原本觉得自己喜欢的人很好，相处后却觉得对方没你想的那么好。你更可能怎么想？",
       "options": [
         {
           "id": "A",
@@ -3014,7 +3014,7 @@
       ],
       "status": "valid",
       "semantic_group": "external_feedback",
-      "prompt": "朋友说你喜欢的人不太靠谱，但你一直觉得TA对你不错。你会怎么回应？",
+      "prompt": "朋友说你喜欢的人不太靠得住，但你一直觉得对方对你不错。你会怎么回应？",
       "options": [
         {
           "id": "A",
@@ -3056,7 +3056,7 @@
       ],
       "status": "valid",
       "semantic_group": "responsibility_shift",
-      "prompt": "恋人背着你和别人暧昧，被发现后说：“都是因为你让我没有安全感。”你如何回应？",
+      "prompt": "恋人瞒着你和别人暧昧。事情被发现后，恋人说“都是因为你让我没有安全感”。你会怎么回应？",
       "options": [
         {
           "id": "A",
@@ -3182,7 +3182,7 @@
       ],
       "status": "valid",
       "semantic_group": "post_breakup_care",
-      "prompt": "你已和TA分开，原来的问题也没改善。TA深夜又来诉苦，你会怎么做？",
+      "prompt": "你已经和前任分手，以前的问题也没改善。前任深夜又来找你诉苦，你会怎么做？",
       "options": [
         {
           "id": "A",
@@ -3224,7 +3224,7 @@
       ],
       "status": "valid",
       "semantic_group": "explicit_rejection_exit",
-      "prompt": "TA明确说只想做朋友，你仍喜欢TA。你更可能怎么做？",
+      "prompt": "你喜欢的人明确说只想和你做朋友。你还是喜欢对方。你更可能怎么做？",
       "options": [
         {
           "id": "A",
@@ -3266,7 +3266,7 @@
       ],
       "status": "valid",
       "semantic_group": "emotion_changes_standards",
-      "prompt": "我认为当我非常喜欢一个人时，原本的判断标准可能会变。",
+      "prompt": "特别喜欢一个人时，我平时用来判断感情里那些事的标准，可能会变。",
       "options": [
         {
           "id": "A",
@@ -3308,7 +3308,7 @@
       ],
       "status": "valid",
       "semantic_group": "experience_prediction_gap",
-      "prompt": "我认为未来进入一段关系后，自己的想法可能和现在预测的不一样。",
+      "prompt": "我觉得，以后真谈恋爱了，自己的想法可能和现在预想的不一样。",
       "options": [
         {
           "id": "A",
@@ -3350,7 +3350,7 @@
       ],
       "status": "valid",
       "semantic_group": "self_overconfidence",
-      "prompt": "很多人会因为感情失去判断，但这种事不太容易发生在我身上。",
+      "prompt": "很多人会因为感情失去判断，但我不会这样。",
       "options": [
         {
           "id": "A",
@@ -3392,7 +3392,7 @@
       ],
       "status": "valid",
       "semantic_group": "experience_prediction_gap",
-      "prompt": "恋爱后，我会留意实际想法与原先预想有什么不同。",
+      "prompt": "谈恋爱后，我会留意自己现在的想法和恋爱前想的有什么不同。",
       "options": [
         {
           "id": "A",
@@ -3434,7 +3434,7 @@
       ],
       "status": "valid",
       "semantic_group": "absence_of_experience",
-      "prompt": "我会区分“我还没遇到过这种情况”和“我以后不会这样”。",
+      "prompt": "我会分清“我没遇到过某种感情问题”和“真遇到时我不会做出某种反应”。",
       "options": [
         {
           "id": "A",
@@ -3518,7 +3518,7 @@
       ],
       "status": "valid",
       "semantic_group": "experience_prediction_gap",
-      "prompt": "没经历过的感情问题，我不会笃定自己一定能处理好。",
+      "prompt": "对于没经历过的感情问题，我不会认定自己一定能处理好。",
       "options": [
         {
           "id": "A",
@@ -3561,7 +3561,7 @@
       ],
       "status": "valid",
       "semantic_group": "planned_boundaries",
-      "prompt": "我会先想好恋爱的底线，也留意自己会不会因心软而改变。",
+      "prompt": "我会提前想好恋爱中哪些事我接受不了，也会留意自己会不会因为心软而改变底线。",
       "options": [
         {
           "id": "A",
@@ -3607,7 +3607,7 @@
       ],
       "status": "valid",
       "semantic_group": "external_feedback",
-      "prompt": "熟悉我的朋友，可能会看到一些我平时没注意到的关系模式。",
+      "prompt": "熟悉我的朋友，可能会发现一些我和别人相处时反复出现、我自己没留意到的情况。",
       "options": [
         {
           "id": "A",
@@ -3649,7 +3649,7 @@
       ],
       "status": "valid",
       "semantic_group": "external_feedback",
-      "prompt": "如果朋友认为我比自己想象中更容易被打动，我会非常认真地考虑这种可能。",
+      "prompt": "如果朋友说，我比我自己以为的更容易被打动，我会很认真地考虑这种可能。",
       "options": [
         {
           "id": "A",
@@ -3691,7 +3691,7 @@
       ],
       "status": "valid",
       "semantic_group": "survey_reality_gap",
-      "prompt": "我会提醒自己：问卷里选得理性，不代表真遇到也能做到。",
+      "prompt": "我会提醒自己，就算在问卷里选了理性的做法，真遇到同样的事时，也可能做不到。",
       "options": [
         {
           "id": "A",

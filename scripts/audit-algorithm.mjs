@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { algorithmPaths, loadAlgorithm, scoreAnswers, scoreDimensions, stableDimensions, riskKeys, protectionKeys } from "../tests/helpers/algorithm-harness.mjs";
+import { algorithmPaths, loadAlgorithm, questionBankScoringHash, scoreAnswers, scoreDimensions, stableDimensions, riskKeys, protectionKeys } from "../tests/helpers/algorithm-harness.mjs";
 import { productionBank as bank, seededRandom } from "../tests/helpers/question-fixtures.mjs";
 
 const args = process.argv.slice(2);
@@ -134,7 +134,7 @@ for (const [name, context] of Object.entries(models)) {
   result.repeatedForms = { people: people.length, rounds: 20, pairs: stats(pairedDifferences), ranges: stats(ranges), stageChanges: repeatedStageChanges, stageChangeRate: repeatedStageChanges / repeatedPairs };
   // Replay the same historical form even when the production sampler changes.
   const fixture = JSON.parse(await readFile(new URL("../tests/fixtures/b03-v14-case.json", import.meta.url), "utf8"));
-  assert.equal(fixture.bankRevision, bank.bankRevision);
+  assert.equal(questionBankScoringHash(bank), fixture.scoringHash, "历史案例必须使用相同的题库计分配置");
   const questions = fixture.answers.map((a) => bank.questions.find((q) => q.id === a.questionId));
   const answers = fixture.answers.map((a, i) => answer(questions[i], questions[i].options.find((o) => o.id === a.option)));
   const before = scoreAnswers(context, bank, questions, answers), index = questions.findIndex((q) => q.id === "B03");

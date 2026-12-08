@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { loadAlgorithm, scoreAnswers, scoreDimensions, stableDimensions, riskKeys, protectionKeys } from "./helpers/algorithm-harness.mjs";
+import { loadAlgorithm, questionBankScoringHash, scoreAnswers, scoreDimensions, stableDimensions, riskKeys, protectionKeys } from "./helpers/algorithm-harness.mjs";
 import { productionBank as bank } from "./helpers/question-fixtures.mjs";
 
 const context = await loadAlgorithm();
 // Reproduce the reported real-bank B03 counterexample, without constructing new questions.
 const fixture = JSON.parse(await readFile(new URL("./fixtures/b03-v14-case.json", import.meta.url), "utf8"));
-assert.equal(fixture.bankRevision, bank.bankRevision);
+assert.equal(questionBankScoringHash(bank), fixture.scoringHash, "历史案例必须使用相同的题库计分配置");
 const questions = fixture.answers.map((a) => bank.questions.find((q) => q.id === a.questionId));
 const answers = fixture.answers.map((a, i) => ({ ...a, scores: questions[i].options.find((o) => o.id === a.option).scores }));
 const index = questions.findIndex((q) => q.id === "B03");

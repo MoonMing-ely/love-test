@@ -103,7 +103,7 @@ const approvedQuestions = [
   [
     "C22",
     "responsibility_shift",
-    "恋人背着你和别人暧昧，被发现后说：“都是因为你让我没有安全感。”你如何回应？",
+    "恋人瞒着你和别人暧昧。事情被发现后，恋人说“都是因为你让我没有安全感”。你会怎么回应？",
     [
       "我没让你安心，以后会多关心你。",
       "我们都有问题，这件事就别互相怪了。",
@@ -168,8 +168,8 @@ assert.equal(questionBank.questions.filter((q) => q.status === "valid").length, 
 assert.equal(questionBank.questions.filter((q) => q.status === "review").length, 0);
 assert.deepEqual(Object.fromEntries(questionBank.strata.map((s) => [s.key, s.questionCount])), { A: 35, B: 15, C: 24, D: 11 });
 for (const [id, group, prompt, scores] of [
-  ["C25", "post_breakup_care", "你已和TA分开，原来的问题也没改善。TA深夜又来诉苦，你会怎么做？", [3, 1, 0, 3]],
-  ["C26", "explicit_rejection_exit", "TA明确说只想做朋友，你仍喜欢TA。你更可能怎么做？", [3, 0, 3, 1]],
+  ["C25", "post_breakup_care", "你已经和前任分手，以前的问题也没改善。前任深夜又来找你诉苦，你会怎么做？", [3, 1, 0, 3]],
+  ["C26", "explicit_rejection_exit", "你喜欢的人明确说只想和你做朋友。你还是喜欢对方。你更可能怎么做？", [3, 0, 3, 1]],
 ]) {
   const question = questionsById.get(id);
   assert.equal(question.prompt, prompt);

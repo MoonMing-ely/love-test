@@ -1,6 +1,7 @@
 {
   "note": "Frozen V1.4/V1.5 sample and choices; replay old form only to compare scoring. Not a newly generated V5 form.",
   "bankRevision": "8d09f34a6d06e28ff931242a7617d22f7c53c5b7109accf9ad7ee9bb243866bc",
+  "scoringHash": "d27b06226334064a424ecf597de4fe9ec1800d40a0a2e08a17b42539f04abc40",
   "answers": [
     {
       "questionId": "D03",
