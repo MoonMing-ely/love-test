@@ -55,7 +55,7 @@
   line-height: var(--type-line-caption);
   text-align: center;
 }
-.icp-footer a { color: #6b7788; }
+.icp-footer a { color: #707c8d; }
 .about-frame > .icp-footer {
   inset-block: min(100%, calc(100dvh - var(--about-frame-top, 0px) - var(--frame-stroke))) auto;
   transform: translateY(-100%);
