@@ -9,7 +9,7 @@
     document.querySelectorAll("[data-option-index]"),
   );
   const optionLabels = optionButtons.map(button => button.querySelector(".option-text"));
-  const resultPage = quizPanel?.dataset.resultPage || "/html/result.html";
+  const resultPage = quizPanel?.dataset.resultPage || "/result";
   const progressLabel = document.querySelector("#progress-label");
   const progressBar = document.querySelector("#quiz-progress");
   const previousButton = document.querySelector("#quiz-previous");
@@ -308,7 +308,7 @@
         useStorage("removeItem", QUIZ_RESULT_KEY);
         params.delete("restart");
         const search = params.toString();
-        window.history.replaceState({}, "", `/html/text.html${search ? `?${search}` : ""}${window.location.hash || ""}`);
+        window.history.replaceState({}, "", `/quiz${search ? `?${search}` : ""}${window.location.hash || ""}`);
       } else {
         saved = readSavedState();
       }

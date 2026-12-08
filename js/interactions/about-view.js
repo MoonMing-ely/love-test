@@ -1,28 +1,35 @@
 (function (global) {
   "use strict";
   const views = new Set(["project", "result"]);
-  const sources = new Set(["/index.html", "/html/text.html", "/html/result.html"]);
+  const sourcePaths = new Map([
+    ["/", "/"], ["/quiz", "/quiz"], ["/result", "/result"],
+    ["/index.html", "/"], ["/html/text.html", "/quiz"], ["/html/result.html", "/result"],
+  ]);
+  const sourceNames = new Map([["/", "home"], ["/quiz", "quiz"], ["/result", "result"]]);
+  const returnPaths = new Map([
+    ["quiz", "/quiz"], ["result", "/result"], ["text.html", "/quiz"], ["result.html", "/result"],
+  ]);
   const viewName = value => views.has(value) ? value : "project";
 
   function sourceRoute(value, base) {
     try {
       const url = new URL(value, base);
       if (url.origin !== new URL(base).origin) return null;
-      if (url.pathname === "/") url.pathname = "/index.html";
-      if (!sources.has(url.pathname)) return null;
+      const path = sourcePaths.get(url.pathname);
+      if (!path) return null;
       if (url.searchParams.get("restart") === "1") url.searchParams.delete("restart");
-      return url.pathname + url.search + url.hash;
+      return path + url.search + url.hash;
     } catch { return null; }
   }
 
   function route(view, source) {
-    const name = source.split(/[?#]/)[0].split("/").pop();
-    return `/html/about.html?view=${viewName(view)}&from=${name}`;
+    const name = sourceNames.get(source.split(/[?#]/)[0]) ?? "home";
+    return `/about?view=${viewName(view)}&from=${name}`;
   }
 
   function fallback(search) {
     const name = new URLSearchParams(search).get("from");
-    return ["text.html", "result.html"].includes(name) ? `/html/${name}` : "/index.html";
+    return returnPaths.get(name) ?? "/";
   }
 
   function create() {
@@ -30,8 +37,8 @@
     root.className = "home about-page";
     root.dataset.page = "about";
     root.innerHTML = `<nav class="top-actions" aria-label="关于页导航">
-      <a class="image-slot" href="/index.html" data-about-view="project"><span class="circle-icon circle-icon-feather" aria-hidden="true"></span></a>
-      <a class="image-slot" href="/index.html" data-about-view="result"><span class="circle-icon circle-icon-dots" aria-hidden="true"></span></a>
+      <a class="image-slot" href="/" data-about-view="project"><span class="circle-icon circle-icon-feather" aria-hidden="true"></span></a>
+      <a class="image-slot" href="/" data-about-view="result"><span class="circle-icon circle-icon-dots" aria-hidden="true"></span></a>
     </nav><section class="content-frame about-frame" aria-label="关于页面内容区域">
       <div class="frame-side-glow" aria-hidden="true"></div>
       <div class="about-reading">

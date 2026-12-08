@@ -7,7 +7,6 @@
 | [评分接口](scoring-interface.md) | 当前数据流、公式、版本和恢复约定 |
 | [V1.6 校准记录](algorithm-calibration-v1.6.md) | 计分与内容覆盖的决策、验证及限制 |
 | [抽题 V6](algorithm-sampling-v6.md) | 个人界限覆盖修正与稳定性验收 |
-| [结果分享](result-sharing.md) | 本地长图、预览和保存 |
 | [文案引用](result-copy-usage.md) | 文案源、生成器、选择接口与结果页接入 |
 | [文案验收](result-copy-acceptance.md) | 语言要求和审核边界 |
 | [完整文案样稿](result-copy-v1.md) | 与文案源同步的七份样稿 |

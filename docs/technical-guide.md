@@ -5,10 +5,10 @@
 ## 本地运行
 
 ```sh
-python -m http.server 8765 --bind 127.0.0.1
+python scripts/preview.py
 ```
 
-打开 `http://127.0.0.1:8765/html/index.html`。答题页通过 `fetch()` 读取 JSON，请使用 HTTP 服务。
+打开 `http://127.0.0.1:8765/`。答题页通过 `fetch()` 读取 JSON，请使用 HTTP 服务。线上将 `deploy/nginx-routes.conf` 引入使用站点根目录的 Nginx `server` 块，使 `/quiz`、`/result` 和 `/about` 映射到原页面，并将旧链接重定向到短地址。
 
 ## 目录与职责
 
@@ -17,10 +17,10 @@ python -m http.server 8765 --bind 127.0.0.1
 | `html/` | 首页、答题、结果、关于页 |
 | `css/` | 全局样式与内容布局 |
 | `assets/` | 页面实际使用的图片、字体及许可 |
-| `js/interactions/` | 答题、导航、布局、转场和结果分享 |
+| `js/interactions/` | 答题、导航、布局、转场和结果展示 |
 | `js/core-algorithm/` | 六层纯计算及集中参数 |
 | `js/result-copy/` | 文案目录与选择器，供结果页调用 |
-| `js/vendor/` | 本地 html2canvas 及许可 |
+| `js/vendor/` | 连续圆角曲线实现及许可 |
 | `data/` | 题库维护源、运行 JSON、文案维护源 |
 | `scripts/` | 生成器与离线审计工具 |
 | `tests/` | 自动测试、辅助代码和固定回归夹具 |
@@ -79,13 +79,13 @@ About 导航使用合并到 `history.state` 的专用字段和 `popstate`，保�
 
 答题页与结果页的计分相关脚本必须共用同一发布查询参数。更新这些脚本时同步更新两页 URL，防止旧配置与新算法混用产生 `NaN`。已有页面需重新加载 HTML；`runtime-assets.test.mjs` 检查版本一致性。
 
-## 布局、结果与分享
+## 布局与结果
 
 `style.css` 管理全局背景、字体、外框与响应式规则，`content.css` 管理题干、选项和结果内容。`quiz-layout.js` 根据字体、题目与窗口变化更新布局；普通中文自然换行，短数字和拉丁字母组合可保持整体。它不参与计分。
 
 题干叠卡、选答反馈、导航及页面转场由现有状态类和交互脚本协调。更改界面时保留 DOM ID、题目顺序与状态接口，并在真实浏览器检查长题、矮屏、横屏、缩放和减少动态效果。
 
-`interaction-details.css` 与 `interactions/continuous-corners.js` 负责连续圆角和触摸反馈。SVG 只绘制背景、描边及叠层底卡，沿用原元素的尺寸、边框占位与圆角尺度。分享弹窗使用原生圆角描边，图片在内缩的独立区域滚动，上下渐变只覆盖预览边缘。曲线数学实现保存在 `vendor/continuous-corners.js`，来源和 MIT 许可证随文件保留，无外部运行依赖。轮廓只在尺寸变化或装饰节点被文案更新移除时更新，点击变色由 CSS 状态处理。
+`interaction-details.css` 与 `interactions/continuous-corners.js` 负责连续圆角和触摸反馈。SVG 只绘制背景、描边及叠层底卡，沿用原元素的尺寸、边框占位与圆角尺度。曲线数学实现保存在 `vendor/continuous-corners.js`，来源和 MIT 许可证随文件保留，无外部运行依赖。轮廓只在尺寸变化或装饰节点被文案更新移除时更新，点击变色由 CSS 状态处理。
 
 `quiz-motion.js` 管理上方题卡原有的小幅抽出／归位，使用短促加速、平滑减速的曲线。选项按下与确认共用蓝色底，表面颜色约 80ms 过渡；确认后约 80ms 开始退色，再用 60ms 淡回白色，先于题卡完成翻页，选中语义与提交锁仍由答题逻辑管理。减少动态效果模式不播放退色动画。鼠标悬停保留粉色、加深描边和 1px 上浮，位移过渡为 160ms。滑动或取消清理按下状态，只有原生 `click` 提交答案。
 
@@ -95,7 +95,7 @@ About 导航使用合并到 `history.state` 的专用字段和 `popstate`，保�
 
 结果页已按“分数与档位 → 总述 → 正文 → 结语”调用文案模块，页面不再展示计算明细，六层计算及结果记录保持不变。文案使用 `textContent` 渲染；缺少模块时保留分数并提示刷新。维护、状态处理与验证范围见 [文案引用说明](result-copy-usage.md)。
 
-分享由 `result-share.js` 在浏览器本地生成长图，`result-scroll.js` 管理结果滚动。详见 [结果截图分享](result-sharing.md)。
+`result-scroll.js` 同步结果内容和滚动条。结果页底部的「重测一次」居中排列，进入答题页后开启新一轮测试。
 
 ## 验证与审计
 

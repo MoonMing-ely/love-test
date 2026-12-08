@@ -26,7 +26,7 @@ function element(dataset = {}) {
 
 export async function quizHarness({ data = runnableBank(), storage = new Map(), failStorage = () => false,
   failFetch = false, seed = 7, search = "", hash = "", protocol = "http:", timers } = {}) {
-  const panel = element({ resultPage: "/html/result.html" });
+  const panel = element({ resultPage: "/result" });
   const buttons = Array.from({ length: 4 }, () => {
     const button = element();
     const label = element();
@@ -59,7 +59,7 @@ export async function quizHarness({ data = runnableBank(), storage = new Map(), 
       querySelectorAll() { return buttons; },
     },
     fetch: async (url) => { fetches.push(url); if (failFetch) throw new Error("network error"); return { ok: true, json: async () => data }; },
-    location: { href: "/html/text.html", search, hash, protocol }, history: { replaceState(_state, _title, url) { historyUrls.push(url); } },
+    location: { href: "/quiz", search, hash, protocol }, history: { replaceState(_state, _title, url) { historyUrls.push(url); } },
     matchMedia: () => ({ matches: true }), setTimeout(callback, duration) {
       if (timers) timers.push({ callback, duration });
       else callback();

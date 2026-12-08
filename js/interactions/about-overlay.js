@@ -14,7 +14,7 @@
   const setPhase = value => { phase = value; if (dialog) dialog.dataset.phase = value; };
   const data = () => {
     const value = history.state?.[key];
-    return value?.owner === owner && location.pathname === "/html/about.html" ? value : null;
+    return value?.owner === owner && location.pathname === "/about" ? value : null;
   };
 
   function returnToSource() {
@@ -153,7 +153,7 @@
       return;
     }
     const url = new URL(link.href);
-    if (url.origin !== location.origin || url.pathname !== "/html/about.html") return;
+    if (url.origin !== location.origin || url.pathname !== "/about") return;
     event.preventDefault();
     const request = ++intent;
     if (!await quizReady()) { location.assign(link.href); return; }

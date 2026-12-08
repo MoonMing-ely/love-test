@@ -620,7 +620,6 @@
 .result-content .result-degree {
   margin-top: 8.4px;
   font-size: calc(var(--type-size-body) * 1.2);
-  /* html2canvas 1.4.1 不支持 color-mix/color()，保留等效 sRGB 配色。 */
   color: #5480c8;
 }
 .result-content .result-caption {
@@ -716,7 +715,7 @@
   color: #465267;
 }
 .result-ability-description { color: #65758d; font-size: 0.875rem; }
-.result-ability :is(meter, .result-ability-track) {
+.result-ability meter {
   grid-column: 1 / -1;
   width: 100%;
   height: 5px;
@@ -724,12 +723,7 @@
   border: 0;
   border-radius: 99px;
   background: #e9eff7;
-}
-.result-ability meter { appearance: none; }
-.result-ability-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--blue-gray-strong);
+  appearance: none;
 }
 .result-ability meter::-webkit-meter-bar { border: 0; border-radius: 99px; background: #e9eff7; }
 .result-ability meter::-webkit-meter-optimum-value { border-radius: 99px; background: var(--blue-gray-strong); }
@@ -785,109 +779,17 @@
   position: absolute;
   bottom: clamp(28px, 6%, 64px);
   left: 50%;
-  display: grid;
+  display: flex;
   width: var(--result-content-width);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(clamp(12px, 2vw, 20px) * var(--result-width-scale));
+  justify-content: center;
   transform: translateX(-50%);
 }
 
 .result-actions .result-action {
-  width: 100%;
+  width: 48%;
   min-width: 0;
   min-height: var(--result-action-height);
 }
-
-button.result-action {
-  cursor: pointer;
-}
-
-#share-result { color: #e173a1; }
-
-.result-action:disabled { cursor: wait; opacity: 0.65; }
-.share-status {
-  position: absolute;
-  right: 8%;
-  bottom: 4px;
-  left: 8%;
-  margin: 0;
-  color: var(--ink);
-  text-align: center;
-  font-size: var(--type-size-caption);
-  line-height: var(--type-line-caption);
-}
-.share-preview {
-  --preview-stroke: calc(clamp(2px, 0.26vw, 3px) * var(--stroke-scale));
-  --preview-frame-inset: 8px;
-  width: min(92vw, 760px);
-  max-height: 90svh;
-  padding: var(--preview-frame-inset);
-  border: var(--preview-stroke) solid #f3aec5;
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  box-shadow: 0 12px 36px rgb(60 69 87 / 14%);
-  color: var(--ink);
-  overflow: hidden;
-}
-.share-preview[open] { display: flex; flex-direction: column; }
-.share-preview::backdrop { background: rgb(60 69 87 / 55%); }
-
-.share-preview-body {
-  display: grid;
-  grid-template-rows: auto minmax(min(48px, 20svh), auto) auto;
-  min-height: 0;
-  padding: calc(clamp(16px, 3vw, 28px) - var(--preview-frame-inset));
-  gap: clamp(10px, 4.5svh, 20px);
-  overflow-y: auto;
-}
-.share-preview p { margin: 0; }
-
-.share-preview-image {
-  --preview-scroll-inset: 6px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  max-height: 52svh;
-  padding: var(--preview-scroll-inset);
-  border: calc(var(--preview-stroke) * 0.7) solid var(--blue-gray);
-  border-radius: var(--radius-control);
-  overflow: hidden;
-}
-.share-preview-scroll {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--blue-gray-strong) transparent;
-}
-.share-preview-scroll:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-.share-preview-image::before,
-.share-preview-image::after {
-  position: absolute;
-  z-index: 1;
-  inset-inline: var(--preview-scroll-inset) calc(var(--preview-scroll-inset) + 14px);
-  height: clamp(8px, 2.8svh, 16px);
-  content: "";
-  pointer-events: none;
-}
-.share-preview-image::before {
-  inset-block-start: var(--preview-scroll-inset);
-  background: linear-gradient(to bottom, rgb(255 255 255 / 85%), transparent);
-}
-.share-preview-image::after {
-  inset-block-end: var(--preview-scroll-inset);
-  background: linear-gradient(to top, rgb(255 255 255 / 85%), transparent);
-}
-.share-preview-image img { display: block; width: 100%; height: auto; }
-
-.share-preview-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.share-preview-actions .info-action { width: 100%; padding: 0 12px; cursor: pointer; }
-#close-share-preview { color: #000000; }
-#save-result-image { color: #e173a1; }
 
 /* 内容页面公共操作控件。 */
 .info-action {
@@ -970,7 +872,6 @@ button.result-action {
     border-radius: var(--radius-frame);
   }
   .result-frame { --result-action-height-base: clamp(64px, 8svh, 92px); }
-  .result-action { min-height: var(--result-action-height); }
 }
 
 @media (max-height: 650px) {

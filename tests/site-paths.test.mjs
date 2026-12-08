@@ -4,10 +4,12 @@ import vm from "node:vm";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
-const pages = ["index.html", "html/about.html", "html/text.html", "html/result.html"];
+const pageFiles = new Map([
+  ["/", "index.html"], ["/about", "html/about.html"], ["/quiz", "html/text.html"], ["/result", "html/result.html"],
+]);
 
 test("页面使用存在的网站根路径，首页备案号链接工信部", async () => {
-  for (const page of pages) {
+  for (const page of pageFiles.values()) {
     const source = await readFile(new URL(page, root), "utf8");
     if (page === "index.html") {
       assert.match(source, /<footer class="icp-footer">\s*<a href="https:\/\/beian\.miit\.gov\.cn\/"[^>]*>苏ICP备2026090245号-1<\/a>/u);
@@ -17,7 +19,8 @@ test("页面使用存在的网站根路径，首页备案号链接工信部", as
       if (page === "index.html" && match[0].startsWith('href="') && value === "https://beian.miit.gov.cn/") continue;
       assert.ok(value.startsWith("/") && !value.startsWith("//"), `${page}: ${value}`);
       const url = new URL(value, "http://localhost/");
-      await access(new URL(`.${url.pathname}`, root));
+      assert.ok(!url.pathname.endsWith(".html"), `${page}: 导航链接应使用短地址 ${value}`);
+      await access(new URL(pageFiles.get(url.pathname) ?? `.${url.pathname}`, root));
     }
   }
 });
@@ -37,11 +40,15 @@ test("关于页直达返回及切换使用根路径并限制来源", async () =>
   const context = { URL, URLSearchParams };
   vm.runInNewContext(source, context);
   const api = context.AboutView;
-  for (const from of ["index.html", "text.html", "result.html", "invalid.html"]) {
-    const expected = ["text.html", "result.html"].includes(from) ? `/html/${from}` : "/index.html";
+  for (const [from, routeName, expected] of [
+    ["index.html", "home", "/"], ["home", "home", "/"],
+    ["text.html", "quiz", "/quiz"], ["quiz", "quiz", "/quiz"],
+    ["result.html", "result", "/result"], ["result", "result", "/result"],
+    ["invalid.html", "home", "/"],
+  ]) {
     assert.equal(api.fallback(`?from=${from}`), expected);
     for (const view of ["project", "result"]) {
-      assert.equal(api.route(view, expected), `/html/about.html?view=${view}&from=${expected.split("/").pop()}`);
+      assert.equal(api.route(view, expected), `/about?view=${view}&from=${routeName}`);
     }
   }
 });
