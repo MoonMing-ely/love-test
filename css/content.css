@@ -1,7 +1,7 @@
-/* 题干自托管 MiSans，避免不同设备依赖各自安装的字体。 */
+/* 题干子集来自当前题库，缺字时沿用全站字体栈。 */
 @font-face {
-  font-family: "MiSans Quiz";
-  src: url("/assets/fonts/MiSans-Regular.woff2") format("woff2");
+  font-family: "Love Test Quiz Sans";
+  src: url("/assets/fonts/LoveTestQuizSans-Regular.woff2?v=20261208-quiz-font1") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -336,7 +336,6 @@
     linear-gradient(180deg, var(--question-top) 0%, var(--question-middle) 54%, var(--surface) 100%) padding-box,
     linear-gradient(180deg, var(--question-border-light) 0%, var(--question-border-light) 35%, var(--question-border) 80%, var(--question-border) 100%) border-box;
   box-shadow: none;
-  font-family: "MiSans Quiz", var(--type-family);
   font-size: var(--type-size-reading);
   font-weight: var(--type-weight-regular);
   letter-spacing: var(--type-tracking-question);
@@ -370,6 +369,7 @@
   /* 文字块居中、内部左对齐；所有视口统一按可用宽度自然断行。 */
   width: calc(100% - (100% - min(87.4%, 22em)) * var(--question-inset-scale));
   margin: 0 auto;
+  font-family: "Love Test Quiz Sans", var(--type-family);
   text-align: left;
   line-height: calc(var(--type-line-body) * 0.9);
   text-wrap: wrap;
