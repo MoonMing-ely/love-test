@@ -40,8 +40,15 @@
   scrollbar-width: none;
 }
 .about-copy::-webkit-scrollbar { display: none; }
-.about-copy h1 { color: #3d608f; }
+.about-copy h1,
+.about-project-link a { color: #3d608f; }
 .about-author-accent { color: #b75b82; }
+.about-copy .about-project-link {
+  margin-block-start: calc(0.9em + var(--reading-paragraph-gap));
+  text-align: left;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
 @media (min-width: 900px) {
   .about-copy { padding-inline: 0; }
 }

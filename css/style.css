@@ -66,12 +66,15 @@ strong, b { font-weight: var(--type-weight-bold); }
   text-align: left;
   text-wrap: balance;
 }
+.result-copy,
+.about-copy { --reading-paragraph-gap: 0.2em; }
+
 .result-content .result-copy p,
 .about-copy p {
   margin: 0;
   color: #465267;
   font-size: 1rem;
-  line-height: 2;
+  line-height: 1.8;
   letter-spacing: 0.015em;
   text-align: justify;
   text-indent: 2em;
@@ -79,6 +82,8 @@ strong, b { font-weight: var(--type-weight-bold); }
   line-break: strict;
   overflow-wrap: break-word;
 }
+.result-content .result-copy p + p,
+.about-copy p + p { margin-block-start: var(--reading-paragraph-gap); }
 
 @supports (height: 1dvh) {
   :root { --top-actions-shift: 0.5dvh; }

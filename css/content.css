@@ -563,6 +563,7 @@
   font-size: var(--type-size-body);
   line-height: var(--type-line-body);
 }
+.result-empty p { line-height: calc(var(--type-line-body) * 0.9); }
 
 /* 滚动区为底部操作保留同一套响应式高度，长结果不遮挡按钮。 */
 .result-content p { max-width: 46.2em; }
@@ -651,7 +652,7 @@
   max-width: var(--result-intro-width);
   margin: 17px auto 0;
   font-size: var(--result-summary-size);
-  line-height: 1.85;
+  line-height: calc(1.85 * 0.9);
   font-weight: 500;
   text-wrap: pretty;
 }
@@ -739,7 +740,7 @@
   padding-top: 20.4px;
   border-top: 1px solid #f0dee6;
   font-size: 1.0625rem;
-  line-height: 1.95;
+  line-height: calc(1.95 * 0.9);
   text-wrap: pretty;
 }
 .result-content #result-note {
