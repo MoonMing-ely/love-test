@@ -30,33 +30,36 @@
   --about-copy-bottom: max(clamp(22px, 4vw, 48px), var(--icp-footer-space));
   --about-fade-depth: clamp(12px, 2.4svh, 22px);
   --about-reading-top: calc(var(--reading-column-top) - var(--about-fade-depth));
+  --about-visible-height: min(100%, calc(100dvh - var(--about-frame-top, 0px) - var(--frame-stroke)));
   position: absolute;
-  inset-block: var(--about-reading-top) var(--about-copy-bottom);
-  inset-inline: 0;
-  width: min(100%, var(--reading-column-width));
-  max-height: max(0px, calc(100dvh - var(--about-frame-top, 0px) - var(--frame-stroke) - var(--about-reading-top) - var(--about-copy-bottom)));
-  margin-inline: auto;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-frame) - var(--frame-stroke));
 }
 .about-reading::before,
 .about-reading::after {
   position: absolute;
   z-index: 1;
   inset-inline: 0;
-  block-size: var(--about-fade-depth);
   content: "";
   pointer-events: none;
 }
 .about-reading::before {
   inset-block-start: 0;
-  background: linear-gradient(to bottom, var(--surface), transparent);
+  block-size: var(--reading-column-top);
+  background: linear-gradient(to bottom, var(--surface) max(0px, calc(100% - var(--about-fade-depth))), transparent);
 }
 .about-reading::after {
-  inset-block-end: 0;
-  background: linear-gradient(to top, var(--surface), transparent);
+  inset-block: max(0px, calc(var(--about-visible-height) - var(--about-copy-bottom) - var(--about-fade-depth))) 0;
+  background: linear-gradient(to bottom, transparent, var(--surface) var(--about-fade-depth));
 }
 .about-copy {
   position: absolute;
-  inset: 0;
+  inset-block-start: var(--about-reading-top);
+  inset-inline: 0;
+  width: min(100%, var(--reading-column-width));
+  block-size: max(0px, calc(var(--about-visible-height) - var(--about-reading-top) - var(--about-copy-bottom)));
+  margin-inline: auto;
   padding: var(--about-fade-depth) 6px;
   scroll-padding-block: var(--about-fade-depth);
   overflow-y: auto;
@@ -68,7 +71,7 @@
 .about-author-accent { color: #b75b82; }
 .about-copy .about-project-link {
   margin-block-start: calc(0.9em + var(--reading-paragraph-gap));
-  color: #5376a6;
+  color: #000;
   text-align: left;
   text-indent: 0;
   overflow-wrap: anywhere;
